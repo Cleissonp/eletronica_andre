@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eletrônica Digital — Portas Lógicas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#f3f5ef; --muted:#a9b5b1; --dim:#73827f; --bg:#0b1415; --panel:#142122; --line:#2b3c39; --lime:#c8f76a; --aqua:#71e1cf; --orange:#ffb878; --purple:#c7a6ff; }
+    * { box-sizing:border-box; }
+    body { background:var(--bg); }
+    .reveal { color:var(--ink); font-family:"DM Sans",sans-serif; font-size:29px; }
+    .reveal .slides { text-align:left; }
+    .reveal .slides section { height:100%; padding:0; }
+    .reveal h1,.reveal h2,.reveal h3,.reveal p { margin:0; text-transform:none; letter-spacing:normal; }
+    .reveal h1,.reveal h2,.reveal h3 { font-family:"Space Grotesk",sans-serif; font-weight:700; color:var(--ink); }
+    .reveal h1 { font-size:3.05em; line-height:.98; letter-spacing:-.06em; }
+    .reveal h2 { font-size:1.75em; line-height:1.06; letter-spacing:-.045em; }
+    .reveal h3 { font-size:.8em; line-height:1.2; }
+    .reveal p { line-height:1.45; }
+    .slide { height:100%; position:relative; padding:56px 66px 54px; overflow:hidden; background:radial-gradient(circle at 87% 0%,rgba(113,225,207,.07),transparent 30%),var(--bg); }
+    .slide::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.17; background-image:linear-gradient(rgba(185,230,200,.09) 1px, transparent 1px),linear-gradient(90deg,rgba(185,230,200,.09) 1px,transparent 1px); background-size:44px 44px; mask-image:linear-gradient(to bottom,transparent 10%,#000); }
+    .slide > * { position:relative; z-index:1; }
+    .topline,.footer,.row { display:flex; align-items:center; justify-content:space-between; }
+    .topline { color:var(--muted); font-size:.43em; letter-spacing:.16em; text-transform:uppercase; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:9px; }
+    .brand-mark { width:13px; height:13px; border:3px solid var(--lime); transform:rotate(45deg); }
+    .pill { border:1px solid var(--line); border-radius:99px; padding:7px 12px; color:var(--muted); font-size:.94em; }
+    .footer { position:absolute; left:66px; right:66px; bottom:26px; color:var(--dim); font-size:.39em; text-transform:uppercase; letter-spacing:.12em; }
+    .eyebrow { color:var(--lime); font-size:.46em; font-weight:700; text-transform:uppercase; letter-spacing:.16em; margin-bottom:18px; }
+    .heading { margin-top:45px; }
+    .lead { color:var(--muted); font-size:.69em; max-width:750px; margin-top:16px !important; }
+    .highlight { color:var(--lime); }
+    .aqua { color:var(--aqua); }
+    .orange { color:var(--orange); }
+    .purple { color:var(--purple); }
+    .muted { color:var(--muted); }
+    .small { font-size:.52em; line-height:1.5; }
+    .tiny { font-size:.44em; line-height:1.5; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { border:1px solid var(--line); background:rgba(20,33,34,.86); border-radius:16px; padding:23px; }
+    .card p { font-size:.56em; color:var(--muted); margin-top:9px; }
+    .card-label { color:var(--dim); text-transform:uppercase; font-size:.42em; letter-spacing:.14em; font-weight:700; }
+    .hero { display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:24px; height:calc(100% - 75px); }
+    .hero .lead { max-width:520px; }
+    .hero-meta { margin-top:36px; display:flex; align-items:center; gap:14px; color:var(--muted); font-size:.46em; }
+    .hero-meta span:first-child { padding:8px 11px; color:var(--bg); background:var(--lime); border-radius:5px; font-weight:700; }
+    .circuit { position:relative; height:390px; border:1px solid var(--line); border-radius:22px; background:radial-gradient(circle at 50% 50%,rgba(200,247,106,.12),transparent 56%),#101e1e; overflow:hidden; display:grid; place-items:center; }
+    .circuit svg { width:100%; height:100%; }
+    .circuit-label { position:absolute; left:24px; top:22px; color:var(--muted); font-size:.42em; letter-spacing:.15em; text-transform:uppercase; }
+    .binary-cards { margin-top:34px; }
+    .bit { display:flex; align-items:center; gap:22px; }
+    .bit-value { font-family:"Space Grotesk",sans-serif; font-size:2.6em; line-height:1; color:var(--lime); }
+    .bit:nth-child(2) .bit-value { color:var(--aqua); }
+    .bit h3 { font-size:.78em; }
+    .note { border-left:3px solid var(--lime); padding:12px 18px; color:var(--muted); background:rgba(200,247,106,.045); font-size:.53em; margin-top:22px; }
+    .flow { display:flex; align-items:stretch; gap:12px; margin-top:38px; }
+    .flow .card { flex:1; min-width:0; }
+    .flow-arrow { display:flex; align-items:center; color:var(--lime); font-size:1.1em; }
+    .flow-icon { font-family:"Space Grotesk",sans-serif; color:var(--lime); font-size:1.25em; font-weight:700; margin-bottom:18px; }
+    .gate-layout { display:grid; grid-template-columns:1.05fr .95fr; gap:24px; margin-top:28px; }
+    .diagram { border:1px solid var(--line); border-radius:16px; background:#101e1e; padding:20px; min-height:270px; }
+    .diagram svg { width:100%; height:175px; display:block; }
+    .formula { font-family:"Space Grotesk",sans-serif; font-size:.66em; color:var(--lime); font-weight:700; text-align:center; }
+    .truth { width:100%; border-collapse:collapse; font-size:.55em; text-align:center; }
+    .truth th,.truth td { padding:9px 10px; border-bottom:1px solid var(--line); }
+    .truth th { color:var(--muted); font-size:.83em; text-transform:uppercase; letter-spacing:.1em; }
+    .truth td:last-child,.truth th:last-child { color:var(--lime); font-weight:700; }
+    .truth tr:last-child td { border-bottom:0; }
+    .gate-rule { margin-top:14px !important; font-size:.53em; color:var(--muted); }
+    .gate-rule strong { color:var(--ink); }
+    .compare { margin-top:30px; }
+    .compare .card { min-height:205px; }
+    .compare .symbol { font-size:1.55em; color:var(--lime); font-family:"Space Grotesk",sans-serif; font-weight:700; margin:15px 0; }
+    .compare .card:nth-child(2) .symbol { color:var(--aqua); }
+    .compare .card:nth-child(3) .symbol { color:var(--purple); }
+    .compare .card p { font-size:.52em; }
+    .example { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:26px; }
+    .example .card { min-height:225px; }
+    .scenario { font-size:.58em; line-height:1.5; margin-top:14px; color:var(--muted); }
+    .scenario strong { color:var(--ink); }
+    .equation { margin-top:20px; font-family:"Space Grotesk",sans-serif; font-size:.68em; font-weight:700; color:var(--lime); }
+    .sim { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px; }
+    .sim .card { min-height:285px; }
+    .controls { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+    .reveal button { cursor:pointer; font:inherit; }
+    .gate-select,.bit-toggle,.quiz-option { border:1px solid #40544c; background:#1b2c29; color:var(--ink); border-radius:8px; padding:8px 13px; font-size:.52em !important; font-weight:700 !important; }
+    .gate-select[aria-pressed="true"],.bit-toggle[aria-pressed="true"] { color:#102015; background:var(--lime); border-color:var(--lime); }
+    .reveal button:focus-visible { outline:3px solid var(--aqua); outline-offset:3px; }
+    .input-row { display:flex; align-items:center; gap:12px; margin-top:20px; font-size:.56em; }
+    .input-row[hidden] { display:none; }
+    .bit-toggle { min-width:48px; font-size:1em !important; }
+    .input-row span { color:var(--muted); min-width:68px; }
+    .sim-output { display:flex; align-items:center; justify-content:center; flex-direction:column; height:185px; }
+    .output-number { font-family:"Space Grotesk",sans-serif; font-size:3.5em; line-height:1; font-weight:700; color:var(--dim); }
+    .output-number.on { color:var(--lime); text-shadow:0 0 30px rgba(200,247,106,.35); }
+    .output-text { color:var(--muted); font-size:.5em; margin-top:10px; }
+    .quiz-options { display:flex; gap:10px; margin-top:26px; }
+    .quiz-option { text-align:left; padding:16px; flex:1; font-size:.58em !important; }
+    .quiz-option:hover { border-color:var(--lime); }
+    .feedback { min-height:45px; margin-top:22px !important; font-size:.58em; color:var(--aqua); }
+    .closing { display:flex; flex-direction:column; justify-content:center; height:calc(100% - 40px); max-width:850px; }
+    .closing h2 { font-size:2.35em; }
+    .closing .lead { margin-top:20px !important; }
+    .reveal .controls { color:var(--lime); }
+    .reveal .progress { color:var(--lime); height:4px; }
+    .reveal .slide-number { display:none; }
+    @media (max-width:700px) { .reveal { font-size:24px; } }
+    @media print { .reveal .slides section { height:auto; } .slide { min-height:700px; } }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section>
+      <div class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span> laboratório digital</div><span class="pill">Fundamentos · 01</span></div>
+        <div class="hero">
+          <div>
+            <div class="eyebrow">Uma introdução visual</div>
+            <h1>O mundo<br>em <span class="highlight">0 e 1.</span></h1>
+            <p class="lead">Descubra como as portas lógicas transformam sinais simples em decisões digitais.</p>
+            <div class="hero-meta"><span>ELETRÔNICA DIGITAL</span><span>Uma porta de cada vez →</span></div>
+          </div>
+          <div class="circuit">
+            <span class="circuit-label">Um circuito. Muitas possibilidades.</span>
+            <svg viewBox="0 0 440 390" role="img" aria-label="Ilustração de uma porta lógica conectando entradas a uma saída">
+              <g fill="none" stroke="#40574c" stroke-width="2">
+                <path d="M0 105H82V150H145M0 270H82V225H145M285 187H350V120H440M350 187V285H440"/>
+                <path d="M0 72H44V105M0 302H44V270M390 120V70H440M390 285V320H440" opacity=".55"/>
+                <circle cx="82" cy="105" r="4" fill="#71e1cf"/><circle cx="82" cy="270" r="4" fill="#c8f76a"/><circle cx="350" cy="187" r="4" fill="#c8f76a"/>
+              </g>
+              <path d="M145 125H210C254 125 285 150 285 187.5S254 250 210 250H145Z" fill="#1d3028" stroke="#c8f76a" stroke-width="3"/>
+              <text x="215" y="195" text-anchor="middle" fill="#c8f76a" font-family="sans-serif" font-size="24" font-weight="700">&amp;</text>
+              <g font-family="sans-serif" font-weight="700" font-size="22"><text x="99" y="143" fill="#71e1cf">1</text><text x="99" y="222" fill="#71e1cf">1</text><text x="305" y="177" fill="#c8f76a">1</text></g>
+              <circle cx="390" cy="120" r="8" fill="#c8f76a" opacity=".9"/><circle cx="390" cy="285" r="8" fill="#71e1cf" opacity=".8"/>
+            </svg>
+          </div>
+        </div>
+        <div class="footer"><span>Eletrônica digital / portas lógicas</span><span>Use as setas para navegar →</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span> laboratório digital</div><span>01 / A base</span></div>
+        <div class="heading"><div class="eyebrow">Antes das portas</div><h2>Dois estados. <span class="highlight">Infinitas combinações.</span></h2><p class="lead">Circuitos digitais representam informações usando dois níveis lógicos.</p></div>
+        <div class="grid2 binary-cards">
+          <div class="card bit"><div class="bit-value">0</div><div><h3>Nível lógico baixo</h3><p>Associado a desligado, falso ou ausência de sinal.</p></div></div>
+          <div class="card bit"><div class="bit-value">1</div><div><h3>Nível lógico alto</h3><p>Associado a ligado, verdadeiro ou presença de sinal.</p></div></div>
+        </div>
+        <div class="note"><strong>Na prática:</strong> 0 e 1 correspondem a faixas de tensão, que dependem da tecnologia do circuito — não são necessariamente 0 V e 1 V.</div>
+        <div class="footer"><span>Comece pelo bit</span><span>02 / 12</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span> laboratório digital</div><span>02 / O conceito</span></div>
+        <div class="heading"><div class="eyebrow">A peça fundamental</div><h2>O que é uma <span class="highlight">porta lógica?</span></h2><p class="lead">É um circuito que recebe sinais binários e produz uma saída de acordo com uma regra.</p></div>
+        <div class="flow">
+          <div class="card"><div class="flow-icon">A · B</div><h3>Entradas</h3><p>Os valores que chegam à porta. Cada um pode ser 0 ou 1.</p></div>
+          <div class="flow-arrow">→</div>
+          <div class="card"><div class="flow-icon">⌘</div><h3>Regra lógica</h3><p>A operação que decide o resultado: E, OU, NÃO e outras.</p></div>
+          <div class="flow-arrow">→</div>
+          <div class="card"><div class="flow-icon">S</div><h3>Saída</h3><p>O resultado da operação também é um valor binário.</p></div>
+        </div>
+        <div class="note">Uma <strong>tabela-verdade</strong> mostra todas as combinações possíveis de entradas e suas saídas.</div>
+        <div class="footer"><span>Entradas → regra → saída</span><span>03 / 12</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span> laboratório digital</div><span>03 / Porta AND</span></div>
+        <div class="heading"><div class="eyebrow">A condição dupla</div><h2>AND <span class="highlight">/ E</span></h2><p class="lead">A saída é 1 somente quando <strong>todas</strong> as entradas são 1.</p></div>
+        <div class="gate-layout">
+          <div class="diagram">
+            <svg viewBox="0 0 420 180" role="img" aria-label="Símbolo da porta AND com entradas A e B e saída S">
+              <g fill="none" stroke="#71e1cf" stroke-width="3"><path d="M55 60H137M55 120H137M285 90H365"/></g>
+              <path d="M137 30H207C250 30 285 55 285 90S250 150 207 150H137Z" fill="#1d3028" stroke="#c8f76a" stroke-width="3"/>
+              <g fill="#edf4e9" font-family="sans-serif" font-size="16"><text x="30" y="66">A</text><text x="30" y="126">B</text><text x="375" y="96">S</text></g>
+            </svg><div class="formula">S = A · B</div>
+          </div>
+          <div class="card"><table class="truth"><thead><tr><th>A</th><th>B</th><th>Saída S</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table><p class="gate-rule"><strong>Exemplo:</strong> a máquina liga se a tampa estiver fechada <strong>e</strong> o botão for pressionado.</p></div>
+        </div>
+        <div class="footer"><span>Somente quando ambos são 1</span><span>04 / 12</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span> laboratório digital</div><span>04 / Porta OR</span></div>
+        <div class="heading"><div class="eyebrow">Pelo menos uma condição</div><h2>OR <span class="aqua">/ OU</span></h2><p class="lead">A saída é 1 quando <strong>pelo menos uma</strong> das entradas é 1.</p></div>
+        <div class="gate-layout">
+          <div class="diagram">
+            <svg viewBox="0 0 420 180" role="img" aria-label="Símbolo da porta OR com entradas A e B e saída S">
+              <g fill="none" stroke="#71e1cf" stroke-width="3"><path d="M55 60H151M55 120H151M290 90H365"/></g>
+              <path d="M137 30Q177 90 137 150Q240 153 290 90Q240 27 137 30Z" fill="#18312e" stroke="#71e1cf" stroke-width="3"/>
+              <g fill="#edf4e9" font-family="sans-serif" font-size="16"><text x="30" y="66">A</text><text x="30" y="126">B</text><text x="375" y="96">S</text></g>
+            </svg><div class="formula" style="color:var(--aqua)">S = A + B</div>
+          </div>
+          <div class="card"><table class="truth"><thead><tr><th>A</th><th>B</th><th>Saída S</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table><p class="gate-rule"><strong>Exemplo:</strong> o alarme dispara se a porta <strong>ou</strong> a janela estiver aberta.</p></div>
+        </div>
+        <div class="footer"><span>O OU lógico inclui o caso em que ambos são 1</span><span>05 / 12</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span> laboratório digital</div><span>05 / Porta NOT</span></div>
+        <div class="heading"><div class="eyebrow">O inversor</div><h2>NOT <span class="orange">/ NÃO</span></h2><p class="lead">Com apenas uma entrada, a porta NOT entrega sempre o valor oposto.</p></div>
+        <div class="gate-layout">
+          <div class="diagram">
+            <svg viewBox="0 0 420 180" role="img" aria-label="Símbolo de um inversor com uma entrada A e uma saída S">
+              <g fill="none" stroke="#71e1cf" stroke-width="3"><path d="M55 90H140M280 90H365"/></g>
+              <path d="M140 30V150L260 90Z" fill="#362b20" stroke="#ffb878" stroke-width="3"/><circle cx="270" cy="90" r="10" fill="#101e1e" stroke="#ffb878" stroke-width="3"/>
+              <g fill="#edf4e9" font-family="sans-serif" font-size="16"><text x="30" y="96">A</text><text x="375" y="96">S</text></g>
+            </svg><div class="formula" style="color:var(--orange)">S = ¬A</div>
+          </div>
+          <div class="card"><table class="truth"><thead><tr><th>Entrada A</th><th>Saída S</th></tr></thead><tbody><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table><p class="gate-rule"><strong>Exemplo:</strong> uma luz de aviso acende quando o sensor informa que a tampa <strong>não</strong> está fechada.</p><p class="gate-rule">A pequena bolha no símbolo indica <strong>inversão</strong>.</p></div>
+        </div>
+        <div class="footer"><span>0 vira 1 · 1 vira 0</span><span>06 / 12</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span> laboratório digital</div><span>06 / Outras portas</span></div>
+        <div class="heading"><div class="eyebrow">Mais possibilidades</div><h2>Três portas para <span class="highlight">ir além.</span></h2><p class="lead">Elas combinam as ideias que você já conhece.</p></div>
+        <div class="grid3 compare">
+          <div class="card"><div class="card-label">OU exclusivo</div><div class="symbol">XOR</div><h3>Entradas diferentes</h3><p>Saída 1 apenas quando A e B são diferentes. Fórmula: A ⊕ B.</p></div>
+          <div class="card"><div class="card-label">NÃO E</div><div class="symbol">NAND</div><h3>AND invertida</h3><p>Saída 0 apenas quando A e B são 1. Fórmula: ¬(A · B).</p></div>
+          <div class="card"><div class="card-label">NÃO OU</div><div class="symbol">NOR</div><h3>OR invertida</h3><p>Saída 1 apenas quando A e B são 0. Fórmula: ¬(A + B).</p></div>
+        </div>
+        <div class="note">NAND e NOR são <strong>universais</strong>: cada uma delas pode ser usada para construir qualquer função lógica.</div>
+        <div class="footer"><span>Observe a regra de cada porta</span><span>07 / 12</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span> laboratório digital</div><span>07 / Comparação</span></div>
+        <div class="heading"><div class="eyebrow">Todas lado a lado</div><h2>Uma tabela, <span class="highlight">cinco regras.</span></h2><p class="lead">Compare as saídas para cada combinação de A e B.</p></div>
+        <div class="card" style="margin-top:28px"><table class="truth"><thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th><th>NAND</th><th>NOR</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+        <p class="gate-rule">A porta NOT não aparece na comparação porque possui apenas <strong>uma entrada</strong>.</p>
+        <div class="footer"><span>Tabela-verdade</span><span>08 / 12</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span> laboratório digital</div><span>08 / Mãos à obra</span></div>
+        <div class="heading"><div class="eyebrow">Experimente você</div><h2>Monte uma <span class="highlight">decisão.</span></h2><p class="lead">Escolha a porta e clique nas entradas para alternar entre 0 e 1.</p></div>
+        <div class="sim">
+          <div class="card">
+            <div class="card-label">01 / Escolha a porta</div>
+            <div class="controls" role="group" aria-label="Escolha a porta lógica">
+              <button class="gate-select" data-gate="AND" aria-pressed="true">AND</button><button class="gate-select" data-gate="OR" aria-pressed="false">OR</button><button class="gate-select" data-gate="NOT" aria-pressed="false">NOT</button><button class="gate-select" data-gate="XOR" aria-pressed="false">XOR</button><button class="gate-select" data-gate="NAND" aria-pressed="false">NAND</button><button class="gate-select" data-gate="NOR" aria-pressed="false">NOR</button>
+            </div>
+            <div class="card-label" style="margin-top:22px">02 / Altere as entradas</div>
+            <div class="input-row"><span>Entrada A</span><button class="bit-toggle" id="input-a" aria-label="Alternar entrada A" aria-pressed="false">0</button></div>
+            <div class="input-row" id="input-b-row"><span>Entrada B</span><button class="bit-toggle" id="input-b" aria-label="Alternar entrada B" aria-pressed="false">0</button></div>
+          </div>
+          <div class="card"><div class="card-label">03 / Observe a saída</div><div class="sim-output" aria-live="polite"><div class="output-number" id="output">0</div><div class="output-text" id="output-text">0 AND 0 = 0</div></div><p class="tiny muted">Altere as entradas e compare com a tabela anterior.</p></div>
+        </div>
+        <div class="footer"><span>Interativo · clique para explorar</span><span>09 / 12</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span> laboratório digital</div><span>09 / Aplicações</span></div>
+        <div class="heading"><div class="eyebrow">Da teoria ao cotidiano</div><h2>Onde isso <span class="highlight">aparece?</span></h2><p class="lead">Uma regra lógica pode representar uma decisão simples ou fazer parte de um circuito muito maior.</p></div>
+        <div class="example">
+          <div class="card"><div class="card-label">Segurança / AND</div><h3 style="margin-top:14px">Máquina protegida</h3><div class="scenario">A máquina funciona se a <strong>tampa estiver fechada</strong> e o <strong>botão estiver acionado</strong>.</div><div class="equation">Funcionamento = tampa · botão</div></div>
+          <div class="card"><div class="card-label">Monitoramento / OR</div><h3 style="margin-top:14px">Alarme de acesso</h3><div class="scenario">O alarme toca se a <strong>porta estiver aberta</strong> ou a <strong>janela estiver aberta</strong>.</div><div class="equation">Alarme = porta + janela</div></div>
+        </div>
+        <div class="footer"><span>Portas lógicas também compõem processadores e memórias</span><span>10 / 12</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span> laboratório digital</div><span>10 / Desafio</span></div>
+        <div class="heading"><div class="eyebrow">Hora de pensar</div><h2>Qual porta resolve<br><span class="highlight">este problema?</span></h2><p class="lead">Uma luz deve acender somente quando dois interruptores estiverem em estados diferentes.</p></div>
+        <div class="quiz-options" role="group" aria-label="Escolha uma resposta">
+          <button class="quiz-option" data-answer="AND">A &nbsp; AND</button><button class="quiz-option" data-answer="OR">B &nbsp; OR</button><button class="quiz-option" data-answer="XOR">C &nbsp; XOR</button>
+        </div>
+        <p class="feedback" id="quiz-feedback" role="status">Escolha uma alternativa para conferir.</p>
+        <div class="footer"><span>Dica: pense nos pares 01 e 10</span><span>11 / 12</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span> laboratório digital</div><span>11 / Para levar</span></div>
+        <div class="closing">
+          <div class="eyebrow">O essencial</div>
+          <h2>Grandes circuitos.<br><span class="highlight">Pequenas decisões.</span></h2>
+          <p class="lead">Bits representam estados. Portas aplicam regras. Juntas, elas constroem a lógica por trás dos sistemas digitais.</p>
+          <div class="hero-meta"><span>AND · OR · NOT · XOR</span><span>Agora é sua vez de experimentar.</span></div>
+        </div>
+        <div class="footer"><span>Eletrônica digital / portas lógicas</span><span>12 / 12</span></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({ width: 1280, height: 720, margin: 0.04, hash: true, controls: true, progress: true, transition: "slide", keyboard: true });
+
+  const gateButtons = document.querySelectorAll(".gate-select");
+  const inputA = document.getElementById("input-a");
+  const inputB = document.getElementById("input-b");
+  const inputBRow = document.getElementById("input-b-row");
+  const output = document.getElementById("output");
+  const outputText = document.getElementById("output-text");
+  let gate = "AND";
+  let a = 0;
+  let b = 0;
+
+  function updateSimulator() {
+    const operations = {
+      AND: () => a & b,
+      OR: () => a | b,
+      NOT: () => 1 - a,
+      XOR: () => a ^ b,
+      NAND: () => 1 - (a & b),
+      NOR: () => 1 - (a | b)
+    };
+    const result = operations[gate]();
+    inputA.textContent = a;
+    inputB.textContent = b;
+    inputA.setAttribute("aria-pressed", String(Boolean(a)));
+    inputB.setAttribute("aria-pressed", String(Boolean(b)));
+    inputBRow.hidden = gate === "NOT";
+    output.textContent = result;
+    output.classList.toggle("on", Boolean(result));
+    outputText.textContent = gate === "NOT" ? `NOT ${a} = ${result}` : `${a} ${gate} ${b} = ${result}`;
+  }
+
+  gateButtons.forEach(button => button.addEventListener("click", () => {
+    gate = button.dataset.gate;
+    gateButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    updateSimulator();
+  }));
+  inputA.addEventListener("click", () => { a = 1 - a; updateSimulator(); });
+  inputB.addEventListener("click", () => { b = 1 - b; updateSimulator(); });
+  document.querySelectorAll(".quiz-option").forEach(button => button.addEventListener("click", () => {
+    const feedback = document.getElementById("quiz-feedback");
+    feedback.textContent = button.dataset.answer === "XOR"
+      ? "Isso! A XOR retorna 1 quando as entradas são diferentes."
+      : "Ainda não. Procure a porta cuja saída é 1 apenas para 01 e 10.";
+    feedback.style.color = button.dataset.answer === "XOR" ? "var(--lime)" : "var(--orange)";
+  }));
+  updateSimulator();
+</script>
+</body>
+</html>
